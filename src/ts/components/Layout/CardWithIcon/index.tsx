@@ -10,6 +10,7 @@ import style from './index.module.scss';
 interface ICardWithIconProps {
   title: string;
   description?: string;
+  className?: string;
   value?: number | string | null;
   suffix?: string;
   icon?: string;
@@ -20,6 +21,7 @@ interface ICardWithIconProps {
 function CardWithIcon({
   title,
   description = '',
+  className,
   value,
   suffix = '',
   icon,
@@ -30,12 +32,13 @@ function CardWithIcon({
 
   if (!value && value !== 0) return null;
 
-  const className = [style.card_with_icon];
-  if (size === 'l') className.push(style.card_with_icon_long);
-  if (size === 's') className.push(style.card_with_icon_small);
+  const figureClass = [style.card_with_icon];
+  if (size === 'l') figureClass.push(style.card_with_icon_long);
+  if (size === 's') figureClass.push(style.card_with_icon_small);
+  if (className) figureClass.push(className);
 
   return (
-    <figure className={className.join(' ')}>
+    <figure className={figureClass.join(' ')}>
       {icon && (
         <img
           className={style.card_with_icon_icon}

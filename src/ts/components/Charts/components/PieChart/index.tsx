@@ -70,7 +70,7 @@ function PieChart({
                 {value}
               </div>
             </If>
-            <If value={value && suffix}>
+            <If value={value && (description || suffix)}>
               <div className={style.pie_chart_value_description}>
                 {t(description) || t(suffix)}
               </div>

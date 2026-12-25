@@ -17,4 +17,5 @@ export { default as TitleBig } from './TitleBig';
 export { default as Search } from './Search';
 export { default as Gap } from './Gap';
 export { default as If } from './If';
+export { default as StateCard } from './StateCard';
 export * from './Section';

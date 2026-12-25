@@ -1,4 +1,4 @@
-import ICommit from 'ts/interfaces/Commit';
+import ICommit, { ISystemCommit } from 'ts/interfaces/Commit';
 import IHashMap, { HashMap } from 'ts/interfaces/HashMap';
 
 export interface StatisticsCommon {
@@ -7,6 +7,7 @@ export interface StatisticsCommon {
   tasks: Set<string>;
   timestamp: Set<string>;
   types: HashMap<number>;
+  totalPR: Set<number>;
 
   added: number;
   changes: number;
@@ -18,6 +19,7 @@ export interface StatisticsCommonTotal {
   totalTasks: number;
   totalDays: number;
   totalDaysWithoutCommits: number;
+  totalPR: number;
   types: IHashMap<number>;
 
   added: number;
@@ -29,13 +31,14 @@ export interface StatisticsCommonTotal {
 export default class StatisticsByWeekCommon {
   statistic: StatisticsCommon;
 
-  constructor(commit: ICommit) {
+  constructor(commit: ICommit & ISystemCommit) {
     this.statistic = {
-      commits: 1,
+      commits: commit.commitType ? 0 : 1,
 
-      tasks: commit.task ? new Set([commit.task]) : new Set(),
-      timestamp: commit.timestamp ? new Set([commit.timestamp]) : new Set(),
-      types: commit.type ? new Map([[commit.type, 1]]) : new Map(),
+      tasks: !commit.commitType && commit.task ? new Set([commit.task]) : new Set(),
+      timestamp: !commit.commitType && commit.timestamp ? new Set([commit.timestamp]) : new Set(),
+      types: !commit.commitType && commit.type ? new Map([[commit.type, 1]]) : new Map(),
+      totalPR: commit.prId ? new Set([commit.prId]) : new Set(),
 
       added: commit.added || 0,
       changes: commit.changes || 0,
@@ -43,8 +46,13 @@ export default class StatisticsByWeekCommon {
     };
   }
 
-  update(commit: ICommit) {
+  update(commit: ICommit & ISystemCommit) {
     const statistic = this.statistic;
+    if (commit.commitType) {
+      if (commit.prId) statistic.totalPR.add(commit.prId);
+      return;
+    }
+
     statistic.commits += 1;
 
     if (commit.task) statistic.tasks.add(commit.task);
@@ -53,9 +61,9 @@ export default class StatisticsByWeekCommon {
       statistic.types.set(commit.type, (statistic.types.get(commit.type) || 0) + 1);
     }
 
-    statistic.added += commit.added;
-    statistic.changes += commit.changes;
-    statistic.removed += commit.removed;
+    statistic.added += commit.added || 0;
+    statistic.changes += commit.changes || 0;
+    statistic.removed += commit.removed || 0;
   }
 
   getTotalInfo(workDaysNumber: number): StatisticsCommonTotal {
@@ -68,6 +76,7 @@ export default class StatisticsByWeekCommon {
       totalTasks: statistic.tasks.size,
       totalDays: totalDays,
       totalDaysWithoutCommits: totalDaysWithoutCommits < 0 ? 0 : totalDaysWithoutCommits,
+      totalPR: statistic.totalPR.size,
       types: Object.fromEntries(statistic.types),
       added: statistic.added,
       changes: statistic.changes,

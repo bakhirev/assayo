@@ -1,0 +1,42 @@
+//.team_weeks_info_tasks {
+//  display: grid;
+//  grid-template-areas:
+//    "A B"
+//    "A C";
+//  grid-template-columns: 1fr 1fr;
+//  grid-template-rows: auto auto;
+//  gap: var(--space-xxl);
+//  max-height: 270px;
+//
+//  &_main {
+//    grid-area: A;
+//    width: 100%;
+//  }
+//
+//  &_prev {
+//    grid-area: B;
+//    width: 100%;
+//    margin: 0;
+//  }
+//
+//  &_mid {
+//    grid-area: C;
+//    width: 100%;
+//  }
+//}
+//
+.plugin_team_weeks_info_tasks {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-xxl);
+
+  > figure {
+    width: 33%;
+    margin: 0 0 var(--space-xxl) 0;
+  }
+
+  > figure:nth-child(3n+2) {
+    padding: 25px 0;
+  }
+}

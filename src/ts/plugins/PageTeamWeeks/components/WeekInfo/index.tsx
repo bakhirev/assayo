@@ -3,14 +3,22 @@ import { observer } from 'mobx-react-lite';
 
 import statisticStore from 'ts/store/StatisticsByCommitsStore';
 import { StatisticsWeekTotal } from 'ts/helpers/StatisticsByCommits/components/weeks';
-import { If, Title, CardWithIcon, SmallCardWithIcon, Section, SectionColumn } from 'ts/components/Layout';
+import { StateCard, Title, SmallCardWithIcon, Section, SectionColumn } from 'ts/components/Layout';
 import { PieChart } from 'ts/components/Charts';
 
 import { getMinMaxStatistic, getMiddleValues } from './helpers';
+import style from './index.module.scss';
 
 interface WeekInfoProps {
   weeks: StatisticsWeekTotal[];
   index: number;
+}
+
+function getStatus(value: number, middleValue: number) {
+  const diff = Math.abs(value - middleValue);
+  if (diff <= 1) return 'plugin.team_weeks.last.tasks.statusMiddle';
+  if (value > middleValue) return 'plugin.team_weeks.last.tasks.statusUp';
+  return 'plugin.team_weeks.last.tasks.statusDown';
 }
 
 const WeekInfo = observer(({ weeks, index }: WeekInfoProps): React.ReactElement | null => {
@@ -27,87 +35,64 @@ const WeekInfo = observer(({ weeks, index }: WeekInfoProps): React.ReactElement 
   return (
     <>
       <Title title={title}/>
-      <Section>
-        <SectionColumn>
-          <CardWithIcon
-            value={lastWeek.totalTasks}
-            icon="./assets/cards/tasks_month.svg"
-            title="plugin.team_weeks.last.tasks.title"
-            description="plugin.team_weeks.last.tasks.description"
-            scoring={prevWeek ? {
-              title: 'plugin.team_weeks.last.tasks.scoring',
-              value: prevWeek.totalTasks,
-              total: middleValues.totalTasks,
-            } : undefined}
-          />
 
-          <CardWithIcon
-            value={lastWeek.totalChanges}
-            icon="./assets/cards/lines.svg"
-            title="plugin.team_weeks.last.changes.title"
-            description="plugin.team_weeks.last.changes.description"
-            scoring={prevWeek ? {
-              title: 'plugin.team_weeks.last.changes.scoring',
-              value: prevWeek.totalChanges,
-              total: middleValues.totalChanges,
-            } : undefined}
-          />
-        </SectionColumn>
-        <SectionColumn>
-          <If value={lastWeek.totalAuthors > 1}>
-            <SmallCardWithIcon
-              value={minMaxStatistic.totalTasks?.maxData}
-              icon="./assets/cards/employees.svg"
-              title="plugin.team_weeks.last.best.title"
-              description="plugin.team_weeks.last.best.description"
-              scoring={{
-                title: 'plugin.team_weeks.last.vsPrev',
-                value: minMaxStatistic.totalTasks?.max,
-                total: prevWeek.authors[minMaxStatistic.totalTasks?.maxData || '']?.totalTasks,
-              }}
-            />
-          </If>
+      <div className={style.plugin_team_weeks_info_tasks}>
+        <StateCard
+          title="plugin.team_weeks.last.tasks.title"
+          status={getStatus(lastWeek.totalTasks, middleValues.totalTasks)}
+          value={[
+            lastWeek.totalTasks,
+            prevWeek.totalTasks,
+            middleValues.totalTasks,
+          ]}
+          description={[
+            "plugin.team_weeks.last.tasks.thisWeek",
+            "plugin.team_weeks.last.tasks.prevWeek",
+            "plugin.team_weeks.last.tasks.lastMonth"
+          ]}
+        />
 
-          <If value={lastWeek.totalAuthors > 1}>
-            <SmallCardWithIcon
-              value={minMaxStatistic.totalTasks?.minData}
-              icon="./assets/cards/work_days2.svg"
-              title="plugin.team_weeks.last.quiet.title"
-              description="plugin.team_weeks.last.quiet.description"
-              scoring={{
-                title: 'plugin.team_weeks.last.vsPrev',
-                value: minMaxStatistic.totalTasks?.min,
-                total: prevWeek.authors[minMaxStatistic.totalTasks?.minData || '']?.totalTasks,
-              }}
-            />
-          </If>
-        </SectionColumn>
-      </Section>
+        <SmallCardWithIcon
+          value={minMaxStatistic.totalTasks?.maxData}
+          icon="./assets/cards/positive.svg"
+          title="plugin.team_weeks.last.best.title"
+        />
+
+        <StateCard
+          title="plugin.team_weeks.last.changes.title"
+          status={getStatus(lastWeek.totalChanges, middleValues.totalChanges)}
+          value={[
+            lastWeek.totalChanges,
+            prevWeek.totalChanges,
+            middleValues.totalChanges,
+          ]}
+          description={[
+            "plugin.team_weeks.last.tasks.thisWeek",
+            "plugin.team_weeks.last.tasks.prevWeek",
+            "plugin.team_weeks.last.tasks.lastMonth"
+          ]}
+        />
+      </div>
 
       <Section>
         <SectionColumn>
           <PieChart
             title="plugin.team_weeks.last.days.title"
-            details={{
-              'plugin.team_weeks.hasCommits': lastWeek.totalDays,
-              'plugin.team_weeks.hasNotCommits': lastWeek.totalDaysWithoutCommits,
-            }}
-            order={[
-              'plugin.team_weeks.hasCommits',
-              'plugin.team_weeks.hasNotCommits',
-            ]}
+            value={lastWeek.totalDaysWithoutCommits}
+            details={lastWeek.totalDaysWithoutCommitsByAuthor}
+            order={statisticStore.statisticsByCommits.author.list}
             limit={1}
-            suffix="common.statistic.days"
+            description="common.statistic.days"
           />
         </SectionColumn>
         <SectionColumn>
           <PieChart
-            title="plugin.team_weeks.last.types.title"
-            value={lastWeek.commits}
-            details={lastWeek.types}
-            order={statisticStore.statisticsByCommits.type.list}
+            title="plugin.team_weeks.last.author.title"
+            value={lastWeek.totalTasks}
+            details={lastWeek.tasksByAuthor}
+            order={statisticStore.statisticsByCommits.author.list}
             limit={1}
-            suffix="common.statistic.commits"
+            description="common.statistic.tasks"
           />
         </SectionColumn>
       </Section>

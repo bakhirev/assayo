@@ -92,8 +92,9 @@ class StatisticsByCommits {
   addCommit(commit: ICommit | ISystemCommit, totalCommits: number) {
     this.server.addCommit(commit);
     if (commit.author === 'GitHub') return;
-    this.pr.addCommit(commit); // @ts-ignore
-    this.release.addCommit(commit); // @ts-ignore
+    this.pr.addCommit(commit);
+    this.release.addCommit(commit);
+    this.week.addCommit(commit); // @ts-ignore
     if (!commit.commitType) {
       this.firstLastCommit.update(commit.milliseconds, commit);
       this.author.addCommit(commit, totalCommits);
@@ -103,7 +104,6 @@ class StatisticsByCommits {
       this.timestamp.addCommit(commit);
       this.month.addCommit(commit);
       this.beautifulTaskNumbers.addCommit(commit);
-      this.week.addCommit(commit);
       this.tasks.addCommit(commit);
       this.taskCodes.addCommit(commit);
       this.taskNumbersDate.addCommit(commit);

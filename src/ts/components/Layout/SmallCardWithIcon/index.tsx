@@ -9,6 +9,7 @@ import style from './index.module.scss';
 interface SmallCardWithIconProps {
   title: string;
   description?: string;
+  className?: string;
   value?: ReactNode | string | number | null;
   icon?: string;
   scoring?: IScoringProps;
@@ -17,6 +18,7 @@ interface SmallCardWithIconProps {
 function SmallCardWithIcon({
   title,
   description = '',
+  className,
   value,
   icon,
   scoring,
@@ -26,7 +28,9 @@ function SmallCardWithIcon({
   if (!value) return null;
   if (Array.isArray(value) && !value.length) return null;
 
-  const className = style.card_with_icon_small_value;
+  const figureClass = [style.card_with_icon_small];
+  if (className) figureClass.push(className);
+
   let help = text(description);
   if (icon) help = '';
 
@@ -35,15 +39,15 @@ function SmallCardWithIcon({
     ? value.map((item) => (
       <p
         key={item}
-        className={className}
+        className={style.card_with_icon_small_value}
       >
         {item}
       </p>
     ))
-    : <p className={className}>{MARKER}{value}</p>;
+    : <p className={style.card_with_icon_small_value}>{MARKER}{value}</p>;
 
   return (
-    <figure className={style.card_with_icon_small}>
+    <figure className={figureClass.join(' ')}>
       <div className={style.card_with_icon_small2}>
         {icon && (
           <img
