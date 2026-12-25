@@ -14,16 +14,20 @@ export default `
 § plugin.team_weeks.hasNotCommits: es gab keine commits
 § plugin.team_weeks.last.title: Statistik für die ausgewählte Woche
 § plugin.team_weeks.last.titleDefault: Letzte Woche
-§ plugin.team_weeks.last.tasks.title: Aufgaben in dieser Woche
-§ plugin.team_weeks.last.tasks.description: Eindeutige Aufgabennummern, die in diesem Zeitraum gefunden wurden
-§ plugin.team_weeks.last.tasks.scoring: Wert der Vorwoche / Durchschnittswert des Vormonats
-§ plugin.team_weeks.last.changes.title: Änderung der Zeilen
+§ plugin.team_weeks.last.tasks.title: Anzahl der Aufgaben pro Woche
+§ plugin.team_weeks.last.tasks.statusUp: Über dem Durchschnitt
+§ plugin.team_weeks.last.tasks.statusMiddle: Im Rahmen des Durchschnitts
+§ plugin.team_weeks.last.tasks.statusDown: Unter dem Durchschnitt
+§ plugin.team_weeks.last.tasks.thisWeek: aktuelle
+§ plugin.team_weeks.last.tasks.prevWeek: vorherige
+§ plugin.team_weeks.last.tasks.lastMonth: im Durchschnitt
+§ plugin.team_weeks.last.totalPR.title: Pull Request
+§ plugin.team_weeks.last.changes.title: Geänderte Codezeilen
 § plugin.team_weeks.last.changes.description: Hinzugefügte, geänderte und entfernte Zeilen
 § plugin.team_weeks.last.changes.scoring: Wert der Vorwoche / Durchschnittswert des Vormonats
-§ plugin.team_weeks.last.types.title: Commit-Typen
-§ plugin.team_weeks.last.days.title: Tatsächliche Personentage
-§ plugin.team_weeks.last.best.title: Am aktivsten
-§ plugin.team_weeks.last.best.description: Die meisten Aufgaben in dieser Woche
+§ plugin.team_weeks.last.author.title: Anzahl der Aufgaben nach Mitarbeitern
+§ plugin.team_weeks.last.days.title: Anzahl der Tage ohne commits
+§ plugin.team_weeks.last.best.title: Die meisten Aufgaben in der Woche
 § plugin.team_weeks.last.quiet.title: Ruhige Woche
 § plugin.team_weeks.last.quiet.description: Die wenigsten Aufgaben in dieser Woche
 § plugin.team_weeks.last.vsPrev: gegenüber der Vorwoche

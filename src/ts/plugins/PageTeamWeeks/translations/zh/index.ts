@@ -14,16 +14,20 @@ export default `
 § plugin.team_weeks.hasNotCommits: 没有 commits
 § plugin.team_weeks.last.title: 所选周的统计
 § plugin.team_weeks.last.titleDefault: 上一周
-§ plugin.team_weeks.last.tasks.title: 本周任务
-§ plugin.team_weeks.last.tasks.description: 在该时间范围内发现的唯一任务编号
-§ plugin.team_weeks.last.tasks.scoring: 上一周的值 / 上一月的平均值
-§ plugin.team_weeks.last.changes.title: 行变更
+§ plugin.team_weeks.last.tasks.title: 每周任务数量
+§ plugin.team_weeks.last.tasks.statusUp: 高于平均
+§ plugin.team_weeks.last.tasks.statusMiddle: 处于平均范围
+§ plugin.team_weeks.last.tasks.statusDown: 低于平均
+§ plugin.team_weeks.last.tasks.thisWeek: 当前
+§ plugin.team_weeks.last.tasks.prevWeek: 上一周
+§ plugin.team_weeks.last.tasks.lastMonth: 平均
+§ plugin.team_weeks.last.totalPR.title: Pull Request
+§ plugin.team_weeks.last.changes.title: 已修改的代码行
 § plugin.team_weeks.last.changes.description: 新增、修改和删除的行
 § plugin.team_weeks.last.changes.scoring: 上一周的值 / 上一月的平均值
-§ plugin.team_weeks.last.types.title: commit 类型
-§ plugin.team_weeks.last.days.title: 实际人日
-§ plugin.team_weeks.last.best.title: 最活跃
-§ plugin.team_weeks.last.best.description: 本周任务最多
+§ plugin.team_weeks.last.author.title: 按员工统计的任务数量
+§ plugin.team_weeks.last.days.title: 无 commits 的天数
+§ plugin.team_weeks.last.best.title: 本周任务最多
 § plugin.team_weeks.last.quiet.title: 安静的一周
 § plugin.team_weeks.last.quiet.description: 本周任务最少
 § plugin.team_weeks.last.vsPrev: 对比上周

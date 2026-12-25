@@ -14,16 +14,20 @@ export default `
 § plugin.team_weeks.hasNotCommits: commits नहीं थे
 § plugin.team_weeks.last.title: चयनित सप्ताह के आँकड़े
 § plugin.team_weeks.last.titleDefault: पिछला सप्ताह
-§ plugin.team_weeks.last.tasks.title: इस सप्ताह के कार्य
-§ plugin.team_weeks.last.tasks.description: इस समय सीमा में पाए गए अद्वितीय कार्य क्रमांक
-§ plugin.team_weeks.last.tasks.scoring: पिछले सप्ताह का मान / पिछले माह का औसत मान
-§ plugin.team_weeks.last.changes.title: पंक्तियों में परिवर्तन
+§ plugin.team_weeks.last.tasks.title: प्रति सप्ताह कार्यों की संख्या
+§ plugin.team_weeks.last.tasks.statusUp: औसत से अधिक
+§ plugin.team_weeks.last.tasks.statusMiddle: औसत के भीतर
+§ plugin.team_weeks.last.tasks.statusDown: औसत से कम
+§ plugin.team_weeks.last.tasks.thisWeek: वर्तमान
+§ plugin.team_weeks.last.tasks.prevWeek: पिछला
+§ plugin.team_weeks.last.tasks.lastMonth: औसत में
+§ plugin.team_weeks.last.totalPR.title: Pull Request
+§ plugin.team_weeks.last.changes.title: बदली गई कोड पंक्तियाँ
 § plugin.team_weeks.last.changes.description: जोड़ी, बदली और हटाई गई पंक्तियाँ
 § plugin.team_weeks.last.changes.scoring: पिछले सप्ताह का मान / पिछले माह का औसत मान
-§ plugin.team_weeks.last.types.title: commit प्रकार
-§ plugin.team_weeks.last.days.title: वास्तविक व्यक्ति-दिवस
-§ plugin.team_weeks.last.best.title: सबसे सक्रिय
-§ plugin.team_weeks.last.best.description: इस सप्ताह सबसे अधिक कार्य
+§ plugin.team_weeks.last.author.title: कर्मचारियों के अनुसार कार्यों की संख्या
+§ plugin.team_weeks.last.days.title: commits के बिना दिनों की संख्या
+§ plugin.team_weeks.last.best.title: सप्ताह में सबसे अधिक कार्य
 § plugin.team_weeks.last.quiet.title: शांत सप्ताह
 § plugin.team_weeks.last.quiet.description: इस सप्ताह सबसे कम कार्य
 § plugin.team_weeks.last.vsPrev: पिछले सप्ताह की तुलना में

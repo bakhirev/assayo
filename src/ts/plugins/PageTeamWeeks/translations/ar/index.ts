@@ -14,16 +14,20 @@ export default `
 § plugin.team_weeks.hasNotCommits: لم توجد commits
 § plugin.team_weeks.last.title: إحصائيات الأسبوع المحدد
 § plugin.team_weeks.last.titleDefault: الأسبوع الأخير
-§ plugin.team_weeks.last.tasks.title: مهام الأسبوع
-§ plugin.team_weeks.last.tasks.description: أرقام المهام الفريدة المكتشفة في هذا النطاق الزمني
-§ plugin.team_weeks.last.tasks.scoring: القيمة للأسبوع السابق / متوسط القيمة للشهر السابق
-§ plugin.team_weeks.last.changes.title: تغيير الأسطر
+§ plugin.team_weeks.last.tasks.title: عدد المهام في الأسبوع
+§ plugin.team_weeks.last.tasks.statusUp: أعلى من المتوسط
+§ plugin.team_weeks.last.tasks.statusMiddle: ضمن المتوسط
+§ plugin.team_weeks.last.tasks.statusDown: أقل من المتوسط
+§ plugin.team_weeks.last.tasks.thisWeek: الحالية
+§ plugin.team_weeks.last.tasks.prevWeek: السابقة
+§ plugin.team_weeks.last.tasks.lastMonth: في المتوسط
+§ plugin.team_weeks.last.totalPR.title: Pull Request
+§ plugin.team_weeks.last.changes.title: أسطر الشيفرة المعدّلة
 § plugin.team_weeks.last.changes.description: الأسطر المضافة والمغيّرة والمحذوفة
 § plugin.team_weeks.last.changes.scoring: القيمة للأسبوع السابق / متوسط القيمة للشهر السابق
-§ plugin.team_weeks.last.types.title: أنواع commit
-§ plugin.team_weeks.last.days.title: أيام الشخص الفعلية
-§ plugin.team_weeks.last.best.title: الأكثر نشاطًا
-§ plugin.team_weeks.last.best.description: أكبر عدد من المهام هذا الأسبوع
+§ plugin.team_weeks.last.author.title: عدد المهام حسب الموظفين
+§ plugin.team_weeks.last.days.title: عدد الأيام بدون commits
+§ plugin.team_weeks.last.best.title: أكبر عدد من المهام في الأسبوع
 § plugin.team_weeks.last.quiet.title: أسبوع هادئ
 § plugin.team_weeks.last.quiet.description: أقل عدد من المهام هذا الأسبوع
 § plugin.team_weeks.last.vsPrev: مقارنة بالأسبوع السابق
