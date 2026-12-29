@@ -17,7 +17,6 @@ export interface StatisticsType {
   days: number;
   tasks: number;
   commitsByAuthors: IHashMap<number>;
-  daysByAuthors: IHashMap<IHashMap<number>>;
   daysByAuthorsTotal: number;
 }
 
@@ -70,7 +69,9 @@ export default class StatisticsByType {
     this.totalInfo = Object.values(this.commits)
       .filter((dot: StatisticsTypeCommit) => dot?.type)
       .map((dot: StatisticsTypeCommit): StatisticsType => ({
-        ...dot,
+        type: dot.type,
+        commits: dot.commits,
+        commitsByAuthors: dot.commitsByAuthors,
         tasks: dot.tasks.size,
         days: dot.days.size,
         daysByAuthorsTotal: Object.values(dot.daysByAuthors)
