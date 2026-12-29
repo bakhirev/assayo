@@ -21,6 +21,7 @@ import StatisticsByAbsence from './components/absence';
 import StatisticsByServer from './components/server';
 import StatisticsByService from './components/service';
 import StatisticsByEmail from './components/email';
+import StatisticsByQuality from './components/quality';
 
 class StatisticsByCommits {
   firstLastCommit: any = new MinMaxCounter();
@@ -65,6 +66,8 @@ class StatisticsByCommits {
 
   email: any = new StatisticsByEmail();
 
+  quality: any = new StatisticsByQuality();
+
   clear() {
     this.firstLastCommit.clear();
     this.author.clear();
@@ -87,10 +90,12 @@ class StatisticsByCommits {
     this.server.clear();
     this.service.clear();
     this.email.clear();
+    this.quality.clear();
   }
 
   addCommit(commit: ICommit | ISystemCommit, totalCommits: number) {
     this.server.addCommit(commit);
+    this.quality.addCommit(commit);
     if (commit.author === 'GitHub') return;
     this.pr.addCommit(commit);
     this.release.addCommit(commit);
@@ -119,6 +124,7 @@ class StatisticsByCommits {
     this.team.updateTotalInfo(this.author);
     this.scope.updateTotalInfo();
     this.type.updateTotalInfo();
+    this.quality.updateTotalInfo();
     this.timestamp.updateTotalInfo(this.author);
     this.month.updateTotalInfo(this.author);
     this.week.updateTotalInfo(this.author);
@@ -140,6 +146,10 @@ class StatisticsByCommits {
   preloadCommit(method: string, commit: ICommit | ISystemCommit, totalCommits: number) {
     if (method === 'server') {
       this.server.addCommit(commit);
+      return;
+    }
+    if (method === 'quality') {
+      this.quality.addCommit(commit);
       return;
     }
     if (commit.author === 'GitHub') return;
