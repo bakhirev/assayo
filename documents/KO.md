@@ -1,5 +1,5 @@
 
-> [English](https://github.com/bakhirev/assayo) | [Español](https://github.com/bakhirev/assayo/blob/main/documents/ES.md) | [Français](https://github.com/bakhirev/assayo/blob/main/documents/FR.md) | [Português](https://github.com/bakhirev/assayo/blob/main/documents/PT.md) | [Deutsch](https://github.com/bakhirev/assayo/blob/main/documents/DE.md) | [中文](https://github.com/bakhirev/assayo/blob/main/documents/ZH.md) | [日本語](https://github.com/bakhirev/assayo/blob/main/documents/JA.md) | __[한국어](https://github.com/bakhirev/assayo/blob/main/documents/KO.md)__ | [العربية](https://github.com/bakhirev/assayo/blob/main/documents/AR.md) | [हिन्दी](https://github.com/bakhirev/assayo/blob/main/documents/HI.md) | [Русский](https://github.com/bakhirev/assayo/blob/main/documents/RU.md)
+> [English](https://github.com/bakhirev/assayo) | [Español](https://github.com/bakhirev/assayo/blob/main/documents/ES.md) | [Français](https://github.com/bakhirev/assayo/blob/main/documents/FR.md) | [Português](https://github.com/bakhirev/assayo/blob/main/documents/PT.md) | [Deutsch](https://github.com/bakhirev/assayo/blob/main/documents/DE.md) | [中文](https://github.com/bakhirev/assayo/blob/main/documents/ZH.md) | [日本語](https://github.com/bakhirev/assayo/blob/main/documents/JA.md) | __[한국어](https://github.com/bakhirev/assayo/blob/main/documents/KO.md)__ | [العربية](https://github.com/bakhirev/assayo/blob/main/documents/AR.md) | [हिन्दी](https://github.com/bakhirev/assayo/blob/main/documents/HI.md) | [Русский](https://github.com/bakhirev/assayo/blob/main/documents/RU.md) | [Türkçe](https://github.com/bakhirev/assayo/blob/main/documents/TR.md) | [Bahasa Indonesia](https://github.com/bakhirev/assayo/blob/main/documents/ID.md) | [Italiano](https://github.com/bakhirev/assayo/blob/main/documents/IT.md) | [Tiếng Việt](https://github.com/bakhirev/assayo/blob/main/documents/VI.md)
 
 # [Assayo](https://bakhirev.github.io/?ref=github&lang=ko)
 커밋 통계 보고서. 이 보고서는 다음에 대한 분석을 포함합니다:
@@ -93,6 +93,14 @@
 #### Go 라이브러리 사용
 - `go get github.com/bakhirev/assayo` 실행
 - `go install github.com/bakhirev/assayo` 실행
+- `assayo` 실행
+- `./assayo/index.html` 열기
+
+<a name="link-801"></a>
+#### report.create.vscode.title
+- report.create.vscode.open
+- report.create.vscode.site
+- report.create.vscode.run
 - `assayo` 실행
 - `./assayo/index.html` 열기
 

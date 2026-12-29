@@ -1,5 +1,5 @@
 
-> [English](https://github.com/bakhirev/assayo) | [Español](https://github.com/bakhirev/assayo/blob/main/documents/ES.md) | [Français](https://github.com/bakhirev/assayo/blob/main/documents/FR.md) | [Português](https://github.com/bakhirev/assayo/blob/main/documents/PT.md) | [Deutsch](https://github.com/bakhirev/assayo/blob/main/documents/DE.md) | [中文](https://github.com/bakhirev/assayo/blob/main/documents/ZH.md) | [日本語](https://github.com/bakhirev/assayo/blob/main/documents/JA.md) | [한국어](https://github.com/bakhirev/assayo/blob/main/documents/KO.md) | __[العربية](https://github.com/bakhirev/assayo/blob/main/documents/AR.md)__ | [हिन्दी](https://github.com/bakhirev/assayo/blob/main/documents/HI.md) | [Русский](https://github.com/bakhirev/assayo/blob/main/documents/RU.md)
+> [English](https://github.com/bakhirev/assayo) | [Español](https://github.com/bakhirev/assayo/blob/main/documents/ES.md) | [Français](https://github.com/bakhirev/assayo/blob/main/documents/FR.md) | [Português](https://github.com/bakhirev/assayo/blob/main/documents/PT.md) | [Deutsch](https://github.com/bakhirev/assayo/blob/main/documents/DE.md) | [中文](https://github.com/bakhirev/assayo/blob/main/documents/ZH.md) | [日本語](https://github.com/bakhirev/assayo/blob/main/documents/JA.md) | [한국어](https://github.com/bakhirev/assayo/blob/main/documents/KO.md) | __[العربية](https://github.com/bakhirev/assayo/blob/main/documents/AR.md)__ | [हिन्दी](https://github.com/bakhirev/assayo/blob/main/documents/HI.md) | [Русский](https://github.com/bakhirev/assayo/blob/main/documents/RU.md) | [Türkçe](https://github.com/bakhirev/assayo/blob/main/documents/TR.md) | [Bahasa Indonesia](https://github.com/bakhirev/assayo/blob/main/documents/ID.md) | [Italiano](https://github.com/bakhirev/assayo/blob/main/documents/IT.md) | [Tiếng Việt](https://github.com/bakhirev/assayo/blob/main/documents/VI.md)
 
 # [Assayo](https://bakhirev.github.io/?ref=github&lang=ar)
 إنشاء تقرير HTML لتحليل إحصائيات الـCommit:
@@ -93,6 +93,14 @@
 #### استخدام مكتبة Go
 - أدري `go get github.com/bakhirev/assayo`
 - أدري `go install github.com/bakhirev/assayo`
+- أدري `assayo`
+- فتح `./assayo/index.html`
+
+<a name="link-801"></a>
+#### report.create.vscode.title
+- report.create.vscode.open
+- report.create.vscode.site
+- report.create.vscode.run
 - أدري `assayo`
 - فتح `./assayo/index.html`
 
