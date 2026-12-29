@@ -10,10 +10,14 @@ import es from 'ts/translations/es';
 import fr from 'ts/translations/fr';
 import he from 'ts/translations/he';
 import hi from 'ts/translations/hi';
+import id from 'ts/translations/id';
+import it from 'ts/translations/it';
 import ja from 'ts/translations/ja';
+import ko from 'ts/translations/ko';
 import pt from 'ts/translations/pt';
 import ru from 'ts/translations/ru';
-import ko from 'ts/translations/ko';
+import tr from 'ts/translations/tr';
+import vi from 'ts/translations/vi';
 import zh from 'ts/translations/zh';
 
 import initializationI18n from './ts/helpers/i18n';
@@ -44,10 +48,14 @@ localization.addTranslationsForLanguage('es', es);
 localization.addTranslationsForLanguage('fr', fr);
 localization.addTranslationsForLanguage('he', he);
 localization.addTranslationsForLanguage('hi', hi);
+localization.addTranslationsForLanguage('id', id);
+localization.addTranslationsForLanguage('it', it);
 localization.addTranslationsForLanguage('ja', ja);
+localization.addTranslationsForLanguage('ko', ko);
 localization.addTranslationsForLanguage('pt', pt);
 localization.addTranslationsForLanguage('ru', ru);
-localization.addTranslationsForLanguage('ko', ko);
+localization.addTranslationsForLanguage('tr', tr);
+localization.addTranslationsForLanguage('vi', vi);
 localization.addTranslationsForLanguage('zh', zh);
 
 if (Math.random() > 2) {

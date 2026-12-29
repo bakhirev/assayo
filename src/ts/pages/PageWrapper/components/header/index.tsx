@@ -91,6 +91,9 @@ const Header = observer(({
             { id: 'JPY', title: 'JPY' },
             { id: 'KRW', title: 'KRW' },
             { id: 'INR', title: 'INR' },
+            { id: 'IDR', title: 'IDR' },
+            { id: 'TRY', title: 'TRY' },
+            { id: 'VND', title: 'VND' },
           ]}
           onChange={(item: any, currency: string) => {
             applicationConfig.updateConfigProperty('currency', currency);

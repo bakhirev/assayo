@@ -7,7 +7,8 @@ class Localization {
 
   get(key: string | undefined = '', args?: IHashMap<any>) {
     const translations = this.translations.get(this.language);
-    const message = translations?.get(key || '');
+    const message = translations?.get(key || '')
+      || (this.language !== 'en' ? this.translations.get('en')?.get(key || '') : undefined);
     return message
       ? this.insertArguments(message, args)
       : key || '';
